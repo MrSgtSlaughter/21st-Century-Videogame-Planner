@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Video Game Development Planning Sheet</title>
+    
+    <!-- Google Translate Integration -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'es,fr,de,ar,zh-CN,zh-TW,vi,ko,ja,pt,ru,hi,tl',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+        }
+
+        body.friendly-font {
+            font-family: 'Comic Sans MS', 'OpenDyslexic', cursive, sans-serif;
+            letter-spacing: 0.05em;
+            word-spacing: 0.1em;
+        }
+
+        body.large-text {
+            font-size: 1.15em;
+        }
+
+        body.extra-spacing {
+            line-height: 2.2;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 50%, #feca57 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "🎮";
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.15;
+            top: -20px;
+            right: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* Helpful Tools Panel */
+        .tools-panel {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .tools-panel h3 {
+            color: #ffeaa7;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .tool-btn {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tool-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .tool-btn.speak { background: linear-gradient(135deg, #00b894, #00cec9); color: white; }
+        .tool-btn.font { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; }
+        .tool-btn.size { background: linear-gradient(135deg, #fd79a8, #e84393); color: white; }
+        .tool-btn.contrast { background: linear-gradient(135deg, #fdcb6e, #f39c12); color: #2d3436; }
+        .tool-btn.spacing { background: linear-gradient(135deg, #74b9ff, #0984e3); color: white; }
+        .tool-btn.active { box-shadow: 0 0 0 3px white, 0 5px 15px rgba(0,0,0,0.3); }
+        
+        .tool-btn.speak.off {
+            background: linear-gradient(135deg, #636e72, #2d3436);
+        }
+
+        #google_translate_element {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        body.light-mode .section {
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+        }
+
+        .section-header.info { border-color: #3498db; }
+        .section-header.research { border-color: #8e44ad; }
+        .section-header.concept { border-color: #e74c3c; }
+        .section-header.genre { border-color: #9b59b6; }
+        .section-header.story { border-color: #27ae60; }
+        .section-header.mechanics { border-color: #f39c12; }
+        .section-header.sprites { border-color: #1abc9c; }
+        .section-header.levels { border-color: #e91e63; }
+        .section-header.sound { border-color: #00bcd4; }
+        .section-header.marketing { border-color: #ff5722; }
+        .section-header.timeline { border-color: #795548; }
+        .section-header.challenges { border-color: #607d8b; }
+
+        .section-icon {
+            font-size: 2em;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #2d3436;
+            font-weight: bold;
+        }
+
+        .speak-section {
+            margin-left: auto;
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .speak-section:hover {
+            background: #00a085;
+            transform: scale(1.05);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2d3436;
+            font-size: 1.05em;
+        }
+
+        .helper-text {
+            font-size: 0.9em;
+            color: #636e72;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #dfe6e9;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #e94560;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+            background: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        textarea.large {
+            min-height: 180px;
+        }
+
+        /* Radio/Checkbox Groups */
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .option-card {
+            padding: 15px;
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .option-card:hover {
+            border-color: #e94560;
+            background: #fff5f5;
+            transform: translateY(-2px);
+        }
+
+        .option-card.selected {
+            border-color: #e94560;
+            background: linear-gradient(135deg, #fff5f5, #ffe0e6);
+            box-shadow: 0 3px 15px rgba(233, 69, 96, 0.2);
+        }
+
+        .option-card input {
+            display: none;
+        }
+
+        .option-icon {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .option-label {
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        /* Character/Sprite Planner */
+        .sprite-planner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .sprite-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #ced4da;
+        }
+
+        .sprite-card h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Progress Indicator */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #2d3436;
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560, #feca57);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Submit Section */
+        .submit-section {
+            background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .submit-section h3 {
+            color: #feca57;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .submit-section p {
+            color: #b2bec3;
+            margin-bottom: 20px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(233, 69, 96, 0.5);
+        }
+
+        .submit-btn:disabled {
+            background: #636e72;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Validation */
+        .required-notice {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: #e74c3c;
+        }
+
+        .form-group.error .required-notice {
+            display: block;
+        }
+
+        /* Character Counter */
+        .char-counter {
+            text-align: right;
+            font-size: 0.85em;
+            color: #636e72;
+            margin-top: 5px;
+        }
+
+        .char-counter.warning { color: #f39c12; }
+        .char-counter.danger { color: #e74c3c; }
+
+        /* Tips Box */
+        .tips-box {
+            background: linear-gradient(135deg, #fff3cd, #ffeeba);
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+        }
+
+        .tips-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-box ul {
+            color: #856404;
+            margin-left: 20px;
+        }
+
+        .tips-box li {
+            margin: 5px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.6em; }
+            .tools-grid { grid-template-columns: repeat(2, 1fr); }
+            .option-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Print styles */
+        @media print {
+            .tools-panel, .speak-section, .submit-section, .progress-bar { display: none; }
+            body { background: white; }
+            .section { box-shadow: none; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🎮 Video Game Development Planning Sheet</h1>
+        <p>21st Century Skills • Scratch Project Planning Guide</p>
+    </div>
+
+    <!-- Helpful Tools -->
+    <div class="tools-panel">
+        <h3>🛠️ Helpful Tools</h3>
+        <div class="tools-grid">
+            <button class="tool-btn speak" id="readAloudToggle" onclick="toggleReadAloud()">🔊 Read Aloud: OFF</button>
+            <button class="tool-btn font" onclick="toggleFont()">📝 Easy Read Font</button>
+            <button class="tool-btn size" onclick="toggleSize()">🔍 Larger Text</button>
+            <button class="tool-btn contrast" onclick="toggleContrast()">☀️ Light Mode</button>
+            <button class="tool-btn spacing" onclick="toggleSpacing()">↕️ Extra Spacing</button>
+        </div>
+        <div id="google_translate_element"></div>
+    </div>
+
+    <!-- Section 1: Student Information -->
+    <div class="section">
+        <div class="section-header info">
+            <span class="section-icon">📋</span>
+            <span class="section-title">Developer Information</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+        
+        <div class="form-group">
+            <label for="studentName">Your Full Name *</label>
+            <p class="helper-text">This is how you'll be credited as the game developer!</p>
+            <input type="text" id="studentName" placeholder="Enter your full name" required oninput="updateProgress()">
+            <p class="required-notice">⚠️ Please enter your name to submit</p>
+        </div>
+
+        <div class="form-group">
+            <label for="classPeriod">Class Period *</label>
+            <select id="classPeriod" required onchange="updateProgress()">
+                <option value="">-- Select Your Period --</option>
+                <option value="1">Period 1</option>
+                <option value="2">Period 2</option>
+                <option value="3">Period 3</option>
+                <option value="4">Period 4</option>
+                <option value="5">Period 5</option>
+                <option value="6">Period 6</option>
+                <option value="7">Period 7</option>
+            </select>
+            <p class="required-notice">⚠️ Please select your class period</p>
+        </div>
+
+        <div class="form-group">
+            <label for="gameTitle">Your Game Title *</label>
+            <p class="helper-text">What will your game be called? Make it catchy!</p>
+            <input type="text" id="gameTitle" placeholder="e.g., Space Jumper, Maze Runner, etc." required oninput="updateProgress()">
+            <p class="required-notice">⚠️ Please enter a game title</p>
+        </div>
+    </div>
+
+    <!-- Section 1.5: Scratch Game Research -->
+    <div class="section">
+        <div class="section-header concept">
+            <span class="section-icon">🔍</span>
+            <span class="section-title">Scratch Game Research</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="tips-box">
+            <h4>🎮 Learn from Others!</h4>
+            <p>Before making your own game, explore what other developers have created. Visit the Scratch website and play some games to get inspired!</p>
+        </div>
+
+        <div class="form-group">
+            <label for="scratchGameURL">Scratch Game URL *</label>
+            <p class="helper-text">Go to scratch.mit.edu/explore, find a game you like, and paste the link here</p>
+            <input type="text" id="scratchGameURL" placeholder="https://scratch.mit.edu/projects/..." required oninput="updateProgress()">
+            <p class="required-notice">⚠️ Please provide a Scratch game URL</p>
+        </div>
+
+        <div class="form-group">
+            <label for="scratchGameTitle">What is the title of the Scratch game you found? *</label>
+            <input type="text" id="scratchGameTitle" placeholder="Enter the game's title" required oninput="updateProgress()">
+            <p class="required-notice">⚠️ Please enter the game title</p>
+        </div>
+
+        <div class="form-group">
+            <label for="whyIntriguing">Why did you find this game intriguing? *</label>
+            <p class="helper-text">What made it interesting? Was it the gameplay, graphics, story, creativity, or something else?</p>
+            <textarea id="whyIntriguing" class="large" placeholder="Be specific! Describe what caught your attention. What did the game do well? What made you want to keep playing? Did you learn anything from how it was made?" required oninput="updateCharCount(this, 200); updateProgress()"></textarea>
+            <div class="char-counter" id="whyIntriguing-counter">0 / 200 characters recommended</div>
+            <p class="required-notice">⚠️ Please explain why this game intrigued you</p>
+        </div>
+
+        <div class="form-group">
+            <label for="scratchInspiration">How might this game inspire your own project?</label>
+            <p class="helper-text">What ideas, mechanics, or concepts might you borrow or adapt?</p>
+            <textarea id="scratchInspiration" placeholder="Example: I liked how this game used cloning for enemies. I might use that technique in my game. Or: The scoring system was really creative - I want to try something similar." oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 2: Game Concept Overview -->
+    <div class="section">
+        <div class="section-header concept">
+            <span class="section-icon">💡</span>
+            <span class="section-title">Game Concept Overview</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="form-group">
+            <label for="gameSummary">Describe your game in 2-3 sentences *</label>
+            <p class="helper-text">Pretend you're explaining your game to a friend who's never seen it. What is it about? What do players do?</p>
+            <textarea id="gameSummary" placeholder="Example: My game is about a cat who needs to collect fish while avoiding dogs. Players use arrow keys to move the cat around the screen. The goal is to get 10 fish before time runs out!" required oninput="updateCharCount(this, 300); updateProgress()"></textarea>
+            <div class="char-counter" id="gameSummary-counter">0 / 300 characters recommended</div>
+            <p class="required-notice">⚠️ Please describe your game concept</p>
+        </div>
+
+        <div class="form-group">
+            <label>What inspired your game idea? *</label>
+            <p class="helper-text">Good developers know where their ideas come from!</p>
+            <textarea id="inspiration" placeholder="Did you get the idea from another game you played? A movie? A book? Something that happened to you? Explain where your idea came from." required oninput="updateProgress()"></textarea>
+            <p class="required-notice">⚠️ Please share your inspiration</p>
+        </div>
+    </div>
+
+    <!-- Section 3: Genre Selection -->
+    <div class="section">
+        <div class="section-header genre">
+            <span class="section-icon">🎯</span>
+            <span class="section-title">Game Genre</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="form-group">
+            <label>Select your game's primary genre *</label>
+            <p class="helper-text">What type of game are you making?</p>
+            <div class="option-grid" id="genreGrid">
+                <label class="option-card">
+                    <input type="radio" name="genre" value="platformer" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🏃</span>
+                    <span class="option-label">Platformer</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="genre" value="maze" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🧩</span>
+                    <span class="option-label">Maze/Puzzle</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="genre" value="shooter" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🎯</span>
+                    <span class="option-label">Shooter/Dodger</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="genre" value="racing" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🏎️</span>
+                    <span class="option-label">Racing</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="genre" value="adventure" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🗺️</span>
+                    <span class="option-label">Adventure</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="genre" value="clicker" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">👆</span>
+                    <span class="option-label">Clicker/Idle</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="genre" value="educational" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">📚</span>
+                    <span class="option-label">Educational/Quiz</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="genre" value="other" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">✨</span>
+                    <span class="option-label">Other</span>
+                </label>
+            </div>
+            <p class="required-notice">⚠️ Please select a genre</p>
+        </div>
+
+        <div class="form-group">
+            <label for="genreExplain">Why did you choose this genre?</label>
+            <textarea id="genreExplain" placeholder="Explain why this genre fits your game idea. What makes it a good choice?" oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 4: Theme & Story -->
+    <div class="section">
+        <div class="section-header story">
+            <span class="section-icon">📖</span>
+            <span class="section-title">Theme & Story</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="form-group">
+            <label>Select your game's theme *</label>
+            <p class="helper-text">What world or setting will your game take place in?</p>
+            <div class="option-grid" id="themeGrid">
+                <label class="option-card">
+                    <input type="radio" name="theme" value="space" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🚀</span>
+                    <span class="option-label">Space/Sci-Fi</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="theme" value="fantasy" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🏰</span>
+                    <span class="option-label">Fantasy/Medieval</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="theme" value="nature" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🌲</span>
+                    <span class="option-label">Nature/Animals</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="theme" value="underwater" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🐠</span>
+                    <span class="option-label">Underwater</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="theme" value="sports" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">⚽</span>
+                    <span class="option-label">Sports</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="theme" value="city" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🏙️</span>
+                    <span class="option-label">City/Urban</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="theme" value="horror" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">👻</span>
+                    <span class="option-label">Spooky/Halloween</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="theme" value="other-theme" onchange="selectOption(this); updateProgress()">
+                    <span class="option-icon">🎨</span>
+                    <span class="option-label">Other</span>
+                </label>
+            </div>
+            <p class="required-notice">⚠️ Please select a theme</p>
+        </div>
+
+        <div class="form-group">
+            <label for="backstory">What's the story or backstory of your game?</label>
+            <p class="helper-text">Even simple games have a reason WHY the player is doing what they're doing.</p>
+            <textarea id="backstory" class="large" placeholder="Example: Long ago, the fish kingdom was peaceful until the Dog Pirates arrived. Now, Whiskers the Cat must collect the scattered golden fish to save his underwater friends..." oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 5: Gameplay Mechanics -->
+    <div class="section">
+        <div class="section-header mechanics">
+            <span class="section-icon">⚙️</span>
+            <span class="section-title">Gameplay Mechanics</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="tips-box">
+            <h4>💡 What are Gameplay Mechanics?</h4>
+            <ul>
+                <li>How the player controls the game (keyboard, mouse, etc.)</li>
+                <li>What the player can DO (jump, shoot, collect, etc.)</li>
+                <li>How to win or lose</li>
+                <li>What makes your game challenging and fun</li>
+            </ul>
+        </div>
+
+        <div class="form-group">
+            <label for="controls">How will players control the game? *</label>
+            <p class="helper-text">Describe which keys or mouse actions do what.</p>
+            <textarea id="controls" placeholder="Example:
+- Arrow keys or WASD to move the character
+- Spacebar to jump
+- Click mouse to shoot
+- Press P to pause the game" required oninput="updateProgress()"></textarea>
+            <p class="required-notice">⚠️ Please describe the controls</p>
+        </div>
+
+        <div class="form-group">
+            <label for="objective">What is the main goal/objective? *</label>
+            <p class="helper-text">What does the player need to do to win?</p>
+            <textarea id="objective" placeholder="Example: Collect 20 coins while avoiding enemies. Reach the flag at the end of each level. Get the highest score before time runs out." required oninput="updateProgress()"></textarea>
+            <p class="required-notice">⚠️ Please describe the objective</p>
+        </div>
+
+        <div class="form-group">
+            <label for="scoring">How will scoring work?</label>
+            <p class="helper-text">Will there be points? Lives? A timer? Levels?</p>
+            <textarea id="scoring" placeholder="Example:
+- +10 points for each coin collected
+- +50 points for defeating an enemy
+- Player starts with 3 lives
+- Lose a life when touching an enemy
+- Bonus points for finishing fast" oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="challenge">What makes your game challenging?</label>
+            <p class="helper-text">Games need to be challenging to be fun! What obstacles or difficulties will players face?</p>
+            <textarea id="challenge" placeholder="Example: Enemies move faster each level. Platforms disappear after you stand on them. Time limit gets shorter. More obstacles appear." oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 6: Characters/Sprites -->
+    <div class="section">
+        <div class="section-header sprites">
+            <span class="section-icon">👾</span>
+            <span class="section-title">Characters & Sprites</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <p class="helper-text" style="margin-bottom: 20px;">Plan out the main sprites (characters and objects) in your game. You'll create or find these in Scratch!</p>
+
+        <div class="sprite-planner">
+            <div class="sprite-card">
+                <h4>🦸 Main Character (Player)</h4>
+                <div class="form-group">
+                    <label for="mainChar">Name & Description *</label>
+                    <textarea id="mainChar" placeholder="What does your main character look like? What's their name? Are they a person, animal, object?" required oninput="updateProgress()"></textarea>
+                    <p class="required-notice">⚠️ Please describe your main character</p>
+                </div>
+                <div class="form-group">
+                    <label for="mainCharActions">What can they do?</label>
+                    <textarea id="mainCharActions" placeholder="Walk, run, jump, shoot, fly, swim, etc."></textarea>
+                </div>
+            </div>
+
+            <div class="sprite-card">
+                <h4>👹 Enemies/Obstacles</h4>
+                <div class="form-group">
+                    <label for="enemies">Describe your enemies or obstacles</label>
+                    <textarea id="enemies" placeholder="What tries to stop the player? Moving enemies? Spikes? Fire? Describe at least 1-2 obstacles." oninput="updateProgress()"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="enemyBehavior">How do they behave?</label>
+                    <textarea id="enemyBehavior" placeholder="Do they move in patterns? Chase the player? Stay still? Shoot things?"></textarea>
+                </div>
+            </div>
+
+            <div class="sprite-card">
+                <h4>⭐ Collectibles/Items</h4>
+                <div class="form-group">
+                    <label for="collectibles">What can players collect?</label>
+                    <textarea id="collectibles" placeholder="Coins, gems, power-ups, health, keys, stars? What do they do when collected?" oninput="updateProgress()"></textarea>
+                </div>
+            </div>
+
+            <div class="sprite-card">
+                <h4>🎨 Backgrounds</h4>
+                <div class="form-group">
+                    <label for="backgrounds">Describe your backgrounds/stages</label>
+                    <textarea id="backgrounds" placeholder="What does each level look like? Forest? Space? Underwater? City? Describe the visual style." oninput="updateProgress()"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 7: Level Design -->
+    <div class="section">
+        <div class="section-header levels">
+            <span class="section-icon">🗺️</span>
+            <span class="section-title">Level/Stage Planning</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="form-group">
+            <label for="levelCount">How many levels will your game have?</label>
+            <select id="levelCount" onchange="updateProgress()">
+                <option value="">-- Select --</option>
+                <option value="1">1 level (good for beginners!)</option>
+                <option value="2-3">2-3 levels</option>
+                <option value="4-5">4-5 levels</option>
+                <option value="endless">Endless/Infinite</option>
+                <option value="na">Not applicable (quiz/clicker game)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="levelDesign">Describe what happens in each level</label>
+            <p class="helper-text">How does each level differ? Do they get harder? Different enemies? New mechanics?</p>
+            <textarea id="levelDesign" class="large" placeholder="Example:
+Level 1: Tutorial level - learn basic controls, easy enemies, lots of coins
+Level 2: Introduce jumping puzzles and faster enemies
+Level 3: Add time limit and moving platforms
+Boss Level: Fight the final boss to win!" oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 8: Sound & Music -->
+    <div class="section">
+        <div class="section-header sound">
+            <span class="section-icon">🎵</span>
+            <span class="section-title">Sound & Music</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="form-group">
+            <label for="musicStyle">What style of music fits your game?</label>
+            <textarea id="musicStyle" placeholder="Upbeat and energetic? Mysterious? Spooky? Calm and relaxing? What feeling should the music create?" oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="soundEffects">What sound effects do you need?</label>
+            <p class="helper-text">Scratch has built-in sounds, or you can record your own!</p>
+            <textarea id="soundEffects" placeholder="Example:
+- Jump sound (boing!)
+- Coin collection (ding!)
+- Enemy hit (crash!)
+- Game over (sad trombone)
+- Victory (fanfare!)" oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 9: Marketing -->
+    <div class="section">
+        <div class="section-header marketing">
+            <span class="section-icon">📢</span>
+            <span class="section-title">Marketing Your Game</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="tips-box">
+            <h4>🎯 Why Marketing Matters</h4>
+            <p>Real game developers don't just make games—they need people to PLAY them! Think about how you'll get others excited about your game.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="tagline">Create a catchy tagline/slogan *</label>
+            <p class="helper-text">A short, memorable phrase that describes your game (like a movie tagline!)</p>
+            <input type="text" id="tagline" placeholder="Example: 'Jump higher. Run faster. Win bigger!' or 'Can you escape the maze?'" required oninput="updateProgress()">
+            <p class="required-notice">⚠️ Please create a tagline</p>
+        </div>
+
+        <div class="form-group">
+            <label for="targetAudience">Who is your target audience? *</label>
+            <p class="helper-text">Who would enjoy playing your game? Be specific!</p>
+            <textarea id="targetAudience" placeholder="Example: Kids ages 8-14 who like action games and cute characters. People who enjoy puzzle challenges. Fans of space adventures." required oninput="updateProgress()"></textarea>
+            <p class="required-notice">⚠️ Please describe your target audience</p>
+        </div>
+
+        <div class="form-group">
+            <label for="whyPlay">Why should someone play YOUR game?</label>
+            <p class="helper-text">What makes your game special or different from other games?</p>
+            <textarea id="whyPlay" placeholder="What unique features does your game have? Why would someone choose to play it over other games?" oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="coverArt">Describe your game's cover art/thumbnail</label>
+            <p class="helper-text">If you made a poster for your game, what would it look like?</p>
+            <textarea id="coverArt" placeholder="Describe the image you'd use to represent your game. What colors? What characters? What scene?" oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 10: Development Timeline -->
+    <div class="section">
+        <div class="section-header timeline">
+            <span class="section-icon">📅</span>
+            <span class="section-title">Development Timeline</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="tips-box">
+            <h4>🗓️ Planning Your Time</h4>
+            <p>Professional developers always plan their work schedule. Break your project into smaller tasks!</p>
+        </div>
+
+        <div class="form-group">
+            <label for="week1">Week 1 Goals</label>
+            <p class="helper-text">What will you complete in the first week?</p>
+            <textarea id="week1" placeholder="Example: Create main character sprite, design first background, program basic movement controls" oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="week2">Week 2 Goals</label>
+            <textarea id="week2" placeholder="Example: Add enemies and collision detection, create scoring system, add sound effects" oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="week3">Week 3+ Goals</label>
+            <textarea id="week3" placeholder="Example: Add additional levels, test and fix bugs, add finishing touches, polish graphics" oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Section 11: Challenges & Solutions -->
+    <div class="section">
+        <div class="section-header challenges">
+            <span class="section-icon">🤔</span>
+            <span class="section-title">Anticipated Challenges</span>
+            <button class="speak-section" onclick="speakSection(this)">🔊 Read</button>
+        </div>
+
+        <div class="form-group">
+            <label for="hardestPart">What do you think will be the hardest part of making this game?</label>
+            <textarea id="hardestPart" placeholder="Be honest! Is it the coding? The art? Making it fun? What worries you?" oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="solutions">How might you solve these challenges?</label>
+            <p class="helper-text">Think of strategies: ask for help, watch tutorials, start simple, etc.</p>
+            <textarea id="solutions" placeholder="Example: I'll watch Scratch tutorials on YouTube. I'll start with a basic version and add features later. I'll ask my teacher or classmates for help when stuck." oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="skills">What Scratch skills do you already have that will help?</label>
+            <textarea id="skills" placeholder="What have you learned in Scratch before? Movement? Variables? Broadcasting messages? Cloning?" oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="newSkills">What new skills do you want to learn?</label>
+            <textarea id="newSkills" placeholder="What Scratch features are you excited to try? Cloud variables? Custom blocks? Advanced animation?" oninput="updateProgress()"></textarea>
+        </div>
+    </div>
+
+    <!-- Submit Section -->
+    <div class="submit-section">
+        <h3>🎮 Ready to Submit Your Game Plan?</h3>
+        <p>Make sure you've filled out all required fields (marked with *). Your planning document will be emailed to Mr. Slaughter for review.</p>
+        <p id="completionStatus" style="font-size: 1.2em; margin: 15px 0; color: #feca57;">Progress: 0% Complete</p>
+        <button class="submit-btn" id="submitBtn" onclick="submitForm()">🚀 Submit Game Plan</button>
+    </div>
+
+    <script>
+        // Required fields for validation
+        const requiredFields = [
+            'studentName', 'classPeriod', 'gameTitle',
+            'scratchGameURL', 'scratchGameTitle', 'whyIntriguing',
+            'gameSummary', 'inspiration', 'controls', 'objective', 'mainChar', 
+            'tagline', 'targetAudience'
+        ];
+        const requiredRadios = ['genre', 'theme'];
+
+        // Read aloud state
+        let readAloudEnabled = false;
+
+        // Toggle functions for accessibility tools
+        function toggleReadAloud() {
+            readAloudEnabled = !readAloudEnabled;
+            const btn = document.getElementById('readAloudToggle');
+            
+            if (readAloudEnabled) {
+                btn.innerHTML = '🔊 Read Aloud: ON';
+                btn.classList.add('active');
+                btn.classList.remove('off');
+            } else {
+                btn.innerHTML = '🔊 Read Aloud: OFF';
+                btn.classList.remove('active');
+                btn.classList.add('off');
+                window.speechSynthesis.cancel(); // Stop any current speech
+            }
+        }
+
+        function toggleFont() {
+            document.body.classList.toggle('friendly-font');
+            document.querySelector('.tool-btn.font').classList.toggle('active');
+        }
+
+        function toggleSize() {
+            document.body.classList.toggle('large-text');
+            document.querySelector('.tool-btn.size').classList.toggle('active');
+        }
+
+        function toggleContrast() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.querySelector('.tool-btn.contrast');
+            btn.classList.toggle('active');
+            btn.innerHTML = document.body.classList.contains('light-mode') ? '🌙 Dark Mode' : '☀️ Light Mode';
+        }
+
+        function toggleSpacing() {
+            document.body.classList.toggle('extra-spacing');
+            document.querySelector('.tool-btn.spacing').classList.toggle('active');
+        }
+
+        // Text-to-speech functions
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        }
+
+        function speakSection(button) {
+            if (!readAloudEnabled) {
+                alert('💡 Tip: Turn on "Read Aloud" in the Helpful Tools section to use this feature!');
+                return;
+            }
+            
+            const section = button.closest('.section');
+            const labels = section.querySelectorAll('label, .helper-text, h4, p, .section-title');
+            let text = '';
+            labels.forEach(el => {
+                if (!el.classList.contains('required-notice') && !el.classList.contains('char-counter')) {
+                    text += el.textContent + '. ';
+                }
+            });
+            speakText(text);
+        }
+
+        function speakAll() {
+            const allText = document.querySelectorAll('.section-title, label, .helper-text');
+            let text = 'Video Game Development Planning Sheet. ';
+            allText.forEach(el => {
+                if (!el.classList.contains('required-notice') && !el.classList.contains('char-counter')) {
+                    text += el.textContent + '. ';
+                }
+            });
+            speakText(text);
+        }
+
+        // Option card selection
+        function selectOption(input) {
+            const grid = input.closest('.option-grid');
+            grid.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
+            input.closest('.option-card').classList.add('selected');
+        }
+
+        // Character counter
+        function updateCharCount(textarea, recommended) {
+            const counter = document.getElementById(textarea.id + '-counter');
+            if (counter) {
+                const count = textarea.value.length;
+                counter.textContent = count + ' / ' + recommended + ' characters recommended';
+                counter.className = 'char-counter';
+                if (count > recommended * 1.5) counter.classList.add('danger');
+                else if (count > recommended) counter.classList.add('warning');
+            }
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            let filled = 0;
+            let total = requiredFields.length + requiredRadios.length;
+
+            requiredFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value.trim()) filled++;
+            });
+
+            requiredRadios.forEach(name => {
+                const selected = document.querySelector(`input[name="${name}"]:checked`);
+                if (selected) filled++;
+            });
+
+            const percentage = Math.round((filled / total) * 100);
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('completionStatus').textContent = 'Progress: ' + percentage + '% Complete';
+
+            // Enable/disable submit button
+            document.getElementById('submitBtn').disabled = percentage < 100;
+        }
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+
+            // Clear previous errors
+            document.querySelectorAll('.form-group.error').forEach(el => el.classList.remove('error'));
+
+            // Check required text fields
+            requiredFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el.value.trim()) {
+                    el.closest('.form-group').classList.add('error');
+                    isValid = false;
+                }
+            });
+
+            // Check required radio buttons
+            requiredRadios.forEach(name => {
+                const selected = document.querySelector(`input[name="${name}"]:checked`);
+                if (!selected) {
+                    const grid = document.getElementById(name + 'Grid');
+                    if (grid) grid.closest('.form-group').classList.add('error');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        // Gather form data
+        function gatherFormData() {
+            const getValue = (id) => {
+                const el = document.getElementById(id);
+                return el ? el.value.trim() : '';
+            };
+
+            const getRadio = (name) => {
+                const selected = document.querySelector(`input[name="${name}"]:checked`);
+                return selected ? selected.value : '';
+            };
+
+            return {
+                studentName: getValue('studentName'),
+                classPeriod: getValue('classPeriod'),
+                gameTitle: getValue('gameTitle'),
+                scratchGameURL: getValue('scratchGameURL'),
+                scratchGameTitle: getValue('scratchGameTitle'),
+                whyIntriguing: getValue('whyIntriguing'),
+                scratchInspiration: getValue('scratchInspiration'),
+                gameSummary: getValue('gameSummary'),
+                inspiration: getValue('inspiration'),
+                genre: getRadio('genre'),
+                genreExplain: getValue('genreExplain'),
+                theme: getRadio('theme'),
+                backstory: getValue('backstory'),
+                controls: getValue('controls'),
+                objective: getValue('objective'),
+                scoring: getValue('scoring'),
+                challenge: getValue('challenge'),
+                mainChar: getValue('mainChar'),
+                mainCharActions: getValue('mainCharActions'),
+                enemies: getValue('enemies'),
+                enemyBehavior: getValue('enemyBehavior'),
+                collectibles: getValue('collectibles'),
+                backgrounds: getValue('backgrounds'),
+                levelCount: getValue('levelCount'),
+                levelDesign: getValue('levelDesign'),
+                musicStyle: getValue('musicStyle'),
+                soundEffects: getValue('soundEffects'),
+                tagline: getValue('tagline'),
+                targetAudience: getValue('targetAudience'),
+                whyPlay: getValue('whyPlay'),
+                coverArt: getValue('coverArt'),
+                week1: getValue('week1'),
+                week2: getValue('week2'),
+                week3: getValue('week3'),
+                hardestPart: getValue('hardestPart'),
+                solutions: getValue('solutions'),
+                skills: getValue('skills'),
+                newSkills: getValue('newSkills')
+            };
+        }
+
+        // Submit form via email
+        function submitForm() {
+            if (!validateForm()) {
+                alert('⚠️ Please fill out all required fields before submitting!');
+                // Scroll to first error
+                const firstError = document.querySelector('.form-group.error');
+                if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const data = gatherFormData();
+            const timestamp = new Date().toLocaleString();
+
+            // Build email body
+            let emailBody = `
+SCRATCH VIDEO GAME DEVELOPMENT PLAN
+====================================
+Submitted: ${timestamp}
+
+DEVELOPER INFORMATION
+---------------------
+Student Name: ${data.studentName}
+Class Period: ${data.classPeriod}
+Game Title: ${data.gameTitle}
+
+SCRATCH GAME RESEARCH
+---------------------
+Game URL: ${data.scratchGameURL}
+Game Title: ${data.scratchGameTitle}
+Why Intriguing: ${data.whyIntriguing}
+Inspiration from This Game: ${data.scratchInspiration || 'Not provided'}
+
+GAME CONCEPT
+------------
+Summary: ${data.gameSummary}
+
+Inspiration: ${data.inspiration}
+
+GENRE & THEME
+-------------
+Genre: ${data.genre}
+Genre Explanation: ${data.genreExplain || 'Not provided'}
+Theme: ${data.theme}
+Backstory: ${data.backstory || 'Not provided'}
+
+GAMEPLAY MECHANICS
+------------------
+Controls: ${data.controls}
+
+Objective: ${data.objective}
+
+Scoring System: ${data.scoring || 'Not provided'}
+
+Challenge Elements: ${data.challenge || 'Not provided'}
+
+CHARACTERS & SPRITES
+--------------------
+Main Character: ${data.mainChar}
+Main Character Actions: ${data.mainCharActions || 'Not provided'}
+Enemies/Obstacles: ${data.enemies || 'Not provided'}
+Enemy Behavior: ${data.enemyBehavior || 'Not provided'}
+Collectibles: ${data.collectibles || 'Not provided'}
+Backgrounds: ${data.backgrounds || 'Not provided'}
+
+LEVEL DESIGN
+------------
+Number of Levels: ${data.levelCount || 'Not specified'}
+Level Descriptions: ${data.levelDesign || 'Not provided'}
+
+SOUND & MUSIC
+-------------
+Music Style: ${data.musicStyle || 'Not provided'}
+Sound Effects: ${data.soundEffects || 'Not provided'}
+
+MARKETING PLAN
+--------------
+Tagline: ${data.tagline}
+Target Audience: ${data.targetAudience}
+Why Play This Game: ${data.whyPlay || 'Not provided'}
+Cover Art Description: ${data.coverArt || 'Not provided'}
+
+DEVELOPMENT TIMELINE
+--------------------
+Week 1 Goals: ${data.week1 || 'Not provided'}
+Week 2 Goals: ${data.week2 || 'Not provided'}
+Week 3+ Goals: ${data.week3 || 'Not provided'}
+
+CHALLENGES & GROWTH
+-------------------
+Anticipated Challenges: ${data.hardestPart || 'Not provided'}
+Problem-Solving Strategies: ${data.solutions || 'Not provided'}
+Existing Skills: ${data.skills || 'Not provided'}
+Skills to Learn: ${data.newSkills || 'Not provided'}
+
+====================================
+END OF GAME DEVELOPMENT PLAN
+            `.trim();
+
+            // Create mailto link
+            const subject = encodeURIComponent(`Scratch Game Plan - ${data.studentName} - Period ${data.classPeriod} - ${data.gameTitle}`);
+            const body = encodeURIComponent(emailBody);
+            const mailtoLink = `mailto:jason.slaughter@pccsk12.com?subject=${subject}&body=${body}`;
+
+            // Open email client
+            window.location.href = mailtoLink;
+
+            // Show success message
+            setTimeout(() => {
+                alert(`✅ Great work, ${data.studentName}!\n\nYour email app should open with your game plan ready to send.\n\nMake sure to click SEND in your email!\n\n🎮 Good luck with "${data.gameTitle}"!`);
+            }, 500);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            // Set read aloud to off initially
+            document.getElementById('readAloudToggle').classList.add('off');
+        });
+    </script>
+</body>
+</html>
